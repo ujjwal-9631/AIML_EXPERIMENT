@@ -1,0 +1,18 @@
+
+from sklearn.metrics import confusion_matrix, accuracy_score
+
+# Actual and predicted values
+actual = [1, 0, 1, 1, 0, 1, 0, 0]
+predicted = [1, 0, 1, 0, 0, 1, 1, 0]
+
+# Calculate confusion matrix
+tn, fp, fn, tp = confusion_matrix(actual, predicted).ravel()
+
+# Calculate accuracy
+accuracy = accuracy_score(actual, predicted)
+
+print("True Positive:", tp)
+print("True Negative:", tn)
+print("False Positive:", fp)
+print("False Negative:", fn)
+print("Accuracy:", round(accuracy * 100, 2), "%")
