@@ -1,0 +1,15 @@
+
+def predict(attendance, marks):
+    if attendance >= 75 and marks >= 40:
+        return "Good Performance"
+    elif attendance >= 60 and marks >= 30:
+        return "Average Performance"
+    else:
+        return "Poor Performance"
+
+attendance = float(input("Enter attendance (%): "))
+marks = float(input("Enter internal marks: "))
+
+result = predict(attendance, marks)
+
+print("Student Performance:", result)
