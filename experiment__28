@@ -1,0 +1,27 @@
+
+import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Create dataset
+X = np.arange(100).reshape(-1, 1)
+y = (X[:, 0] > 50).astype(int)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Test different model complexities
+for depth in [1, 2, 5, 10, None]:
+    model = DecisionTreeClassifier(max_depth=depth)
+    model.fit(X_train, y_train)
+
+    train_acc = accuracy_score(y_train, model.predict(X_train))
+    test_acc = accuracy_score(y_test, model.predict(X_test))
+
+    print("Depth:", depth)
+    print("Training Accuracy:", round(train_acc, 2))
+    print("Testing Accuracy:", round(test_acc, 2))
+    print()
