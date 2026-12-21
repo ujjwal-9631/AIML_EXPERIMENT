@@ -1,0 +1,17 @@
+
+def predict_weather(temp, humidity):
+    if temp > 30 and humidity < 50:
+        return "Sunny"
+    elif humidity > 70:
+        return "Rainy"
+    elif temp < 20:
+        return "Cloudy"
+    else:
+        return "Normal"
+
+temperature = float(input("Enter temperature: "))
+humidity = float(input("Enter humidity: "))
+
+weather = predict_weather(temperature, humidity)
+
+print("Predicted Weather:", weather)
