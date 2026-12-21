@@ -1,0 +1,51 @@
+
+tree = [3, 5, 6, 9, 1, 2, 0, -1]
+
+count = 0
+
+def minimax(depth, index, maximizing):
+    global count
+    if depth == 3:
+        count += 1
+        return tree[index]
+
+    if maximizing:
+        return max(minimax(depth+1, index*2, False),
+                   minimax(depth+1, index*2+1, False))
+    else:
+        return min(minimax(depth+1, index*2, True),
+                   minimax(depth+1, index*2+1, True))
+
+print("Min-Max Value:", minimax(0, 0, True))
+print("Min-Max Nodes Visited:", count)
+
+count = 0
+
+def alphabeta(depth, index, alpha, beta, maximizing):
+    global count
+    if depth == 3:
+        count += 1
+        return tree[index]
+
+    if maximizing:
+        value = float('-inf')
+        for i in range(2):
+            value = max(value, alphabeta(depth+1, index*2+i,
+                                         alpha, beta, False))
+            alpha = max(alpha, value)
+            if alpha >= beta:
+                break
+        return value
+    else:
+        value = float('inf')
+        for i in range(2):
+            value = min(value, alphabeta(depth+1, index*2+i,
+                                         alpha, beta, True))
+            beta = min(beta, value)
+            if alpha >= beta:
+                break
+        return value
+
+print("Alpha-Beta Value:", alphabeta(0, 0, float('-inf'),
+                                     float('inf'), True))
+print("Alpha-Beta Nodes Visited:", count)
