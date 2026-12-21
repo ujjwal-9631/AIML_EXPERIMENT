@@ -1,0 +1,24 @@
+
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+# Create dataset
+data = pd.DataFrame({
+    'Age': [20, 25, 30, 35, 40],
+    'Salary': [10000, 20000, 30000, 40000, 50000]
+})
+
+print("Original Data:")
+print(data)
+
+# Min-Max Scaling
+minmax = MinMaxScaler()
+print("\nMin-Max Scaling:")
+print(pd.DataFrame(minmax.fit_transform(data),
+                   columns=data.columns))
+
+# Standardization
+scaler = StandardScaler()
+print("\nStandardization:")
+print(pd.DataFrame(scaler.fit_transform(data),
+                   columns=data.columns))
