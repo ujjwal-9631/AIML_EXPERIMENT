@@ -1,0 +1,24 @@
+
+rules = {
+    "Fever": 0.8,
+    "Cough": 0.7,
+    "Headache": 0.6
+}
+
+print("Medical Diagnosis System")
+print("-----------------------")
+
+for symptom, confidence in rules.items():
+    print(symptom, ":", confidence * 100, "%")
+
+# Calculate overall confidence
+overall = sum(rules.values()) / len(rules)
+
+print("\nOverall Confidence:", round(overall * 100, 2), "%")
+
+if overall >= 0.7:
+    print("Outcome: High Confidence")
+elif overall >= 0.5:
+    print("Outcome: Medium Confidence")
+else:
+    print("Outcome: Low Confidence")
