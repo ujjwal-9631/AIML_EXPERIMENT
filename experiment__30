@@ -1,0 +1,18 @@
+
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+# Loan applicant data
+actual = [1, 0, 1, 0, 1, 0, 1, 0]
+
+# Rule-based prediction
+predicted = [1, 0, 1, 0, 0, 0, 1, 1]
+
+print("Loan Approval Results")
+
+print("Precision:", round(precision_score(actual, predicted), 2))
+print("Recall:", round(recall_score(actual, predicted), 2))
+print("F1-Score:", round(f1_score(actual, predicted), 2))
+
+for i, result in enumerate(predicted):
+    status = "Approved" if result == 1 else "Rejected"
+    print("Applicant", i+1, ":", status)
